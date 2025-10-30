@@ -1,0 +1,645 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #000000; /* Color de fondo del styles.css */
+    color: #fdfdfd; /* Consistente */
+    line-height: 1.7; /* Consistente */
+    font-size: 1.05rem; /* Consistente */
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Contenedores */
+.container {
+    width: 95%; /* Consistente */
+    max-width: 1200px; /* Consistente */
+    margin: 0 auto;
+}
+
+/* --- INICIO: ESTILOS DEL HEADER Y NAVEGACIÓN (UNIFICADOS - IDÉNTICOS A styles.css) --- */
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px; /* Consistente */
+    background: rgba(30, 30, 30, 0.2); /* Fondo del styles.css */
+    backdrop-filter: saturate(180%) blur(10px); /* Consistente */
+    -webkit-backdrop-filter: saturate(180%) blur(10px); /* Consistente */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3); /* Consistente */
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between;  ELIMINAR ESTA LÍNEA DE AQUÍ, SE MOVIÓ A .header-main-content */
+    z-index: 10000; /* Consistente */
+    padding: 0 20px;
+    margin: 0;
+    border: none;
+    transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease; /* Transiciones del styles.css */
+    transform: translateY(0); /* Asegura estado inicial */
+    opacity: 1; /* Asegura estado inicial */
+}
+
+/* Contenido principal del header */
+.header-main-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Fondo un poco más opaco al hacer scroll */
+#header.scrolled {
+    background: rgba(30, 30, 30, 0.3); /* Fondo del styles.css */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5); /* Sombra del styles.css */
+}
+
+/* Regla para ocultar el header (se oculta rápido) */
+#header.hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease; /* Transiciones del styles.css */
+}
+/* #header ya tiene la transición base definida arriba */
+
+/* Contenedor de las rayas que aparecen cuando el header está oculto */
+.header-lines {
+    position: fixed;
+    top: 30px; /* Centrado verticalmente del styles.css */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px; /* Ancho del styles.css */
+    height: 40px; /* Altura del styles.css */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px; /* Gap del styles.css */
+    background: transparent; /* Consistente */
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 9999; /* Consistente */
+}
+
+/* Las rayas */
+.header-lines span {
+    display: block;
+    width: 30px; /* Ancho del styles.css */
+    height: 3px; /* Altura del styles.css */
+    background-color: white;
+    border-radius: 2px;
+    transition: background 0.3s ease; /* Transición del styles.css */
+}
+
+/* Mostrar las rayas cuando el header está oculto */
+#header.hidden + .header-lines {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Animación para que el header baje al pasar el mouse por las rayas */
+.header-lines:hover ~ #header,
+.header-lines:focus-within ~ #header {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Logo de la cabecera */
+.header-logo-container {
+    height: 70px; /* Consistente */
+    display: flex;
+    align-items: center;
+    opacity: 1; /* Visible inmediatamente del styles.css */
+    transition: opacity 0.3s ease; /* Consistente */
+    pointer-events: auto; /* Siempre interactivo del styles.css */
+}
+.header-logo-container img {
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(1.2); /* Brillo del styles.css */
+}
+#header.scrolled .header-logo-container {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Menú hamburguesa */
+.menu_icon {
+    width: 55px; /* Consistente */
+    height: 55px; /* Consistente */
+    z-index: 10002; /* Consistente */
+    cursor: pointer;
+    position: fixed;
+    top: 15px; /* Consistente */
+    right: 15px; /* Consistente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 0;
+    background: transparent;
+}
+
+/* Las tres barras */
+.menu_icon span {
+  position: absolute;
+  display: block;
+  height: 5px; /* Consistente */
+  width: 40px; /* Consistente */
+  background-color: #fff;
+  border-radius: 2px;
+  transition: all 0.5s ease; /* Consistente */
+}
+
+/* Posiciones de las barras */
+.menu_icon .one {
+    top: 10px; /* Consistente */
+    left: 10px; /* Consistente */
+}
+
+.menu_icon .two {
+    top: 25px; /* Consistente */
+    left: 10px; /* Consistente */
+}
+
+.menu_icon .three {
+    top: 40px; /* Consistente */
+    left: 10px; /* Consistente */
+}
+
+/* Animación cuando está clickeado */
+.menu_icon.clicked .one {
+    transform: translateY(15px) rotate(45deg); /* Consistente */
+}
+
+.menu_icon.clicked .two {
+    opacity: 0; /* Consistente */
+}
+
+.menu_icon.clicked .three {
+    transform: translateY(-15px) rotate(-45deg); /* Consistente */
+}
+
+/* Menú lateral (navbar) */
+.navbar-custom {
+    position: fixed;
+    top: 0;
+    right: -250px; /* Consistente */
+    width: 250px; /* Consistente */
+    height: 100vh;
+    background: rgba(20, 20, 20, 0.95); /* Fondo del styles.css */
+    transition: right 0.5s ease-in-out; /* Consistente */
+    padding-top: 100px; /* Consistente */
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5); /* Consistente */
+    z-index: 999; /* Consistente */
+    display: block;
+    overflow-y: auto;
+}
+.navbar-custom.open {
+    right: 0;
+}
+.menu-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+}
+.menu-list li {
+    position: relative;
+    padding: 15px 25px; /* Consistente */
+    text-align: left;
+}
+.menu-list a {
+    color: #fdfdfd; /* Consistente */
+    text-decoration: none;
+    font-size: 1.1rem; /* Consistente */
+    font-weight: 600; /* Consistente */
+    transition: color 0.3s ease; /* Consistente */
+}
+.menu-list a:hover {
+    color: #001aff; /* Azul eléctrico del styles.css */
+}
+
+/* Barra de navegación de escritorio */
+.nav-desktop {
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    opacity: 1; /* Visible inmediatamente del styles.css */
+    transition: opacity 0.3s ease; /* Consistente */
+    pointer-events: auto; /* Siempre interactivo del styles.css */
+}
+
+#header.scrolled .nav-desktop {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.nav-desktop li {
+    display: inline-block;
+    margin-left: 25px; /* Consistente */
+}
+.nav-desktop a {
+    color: #fdfdfd; /* Consistente */
+    text-decoration: none;
+    font-size: 1rem; /* Consistente */
+    font-weight: 600; /* Consistente */
+    position: relative;
+    transition: color 0.3s ease; /* Consistente */
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5); /* Sombra del styles.css */
+}
+.nav-desktop a:hover {
+    color: #001aff; /* Azul eléctrico del styles.css */
+}
+
+.nav-desktop a::after {
+    content: "";
+    position: absolute;
+    display: block;
+    border-top: 2px solid #001aff; /* Azul eléctrico del styles.css */
+    width: 0%;
+    height: 0;
+    bottom: -5px;
+    left: 0;
+    transition: all 0.3s ease; /* Consistente */
+}
+.nav-desktop a:hover::after {
+    width: 100%;
+}
+
+/* Media Query para pantallas de escritorio (>= 992px) */
+@media (min-width: 992px) {
+    .menu_icon, .navbar-custom {
+        display: none;
+    }
+    .nav-desktop {
+        display: flex;
+        align-items: center;
+    }
+}
+/* --- FIN: ESTILOS DEL HEADER Y NAVEGACIÓN (UNIFICADOS - IDÉNTICOS A styles.css) --- */
+
+/* Media Queries para responsividad general (del archivo original) */
+@media (max-width: 768px) {
+  .donations-hero .hero-title {
+    font-size: 2.5rem;
+  }
+  .donations-hero .hero-subtitle {
+    font-size: 1.2rem;
+  }
+  .content-section h3 {
+    font-size: 2rem;
+  }
+  .content-section p, .content-section ul {
+    font-size: 1rem;
+  }
+  .bible-verses {
+    flex-direction: column;
+    align-items: center;
+  }
+  .account-card {
+    min-width: unset;
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+
+/* Banner principal de donaciones */
+.donations-hero {
+  padding: 120px 0 80px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('fondo_donaciones.jpeg') no-repeat center center/cover;
+  background-attachment: fixed;
+  opacity: 0;
+  transform: translateY(50px);
+  animation: heroFadeIn 1.5s ease-out forwards;
+}
+@keyframes heroFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.donations-hero .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.donations-hero .hero-title {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px rgba(0, 123, 255, 0.7);
+  color: #001aff; /* Azul eléctrico del styles.css */
+  font-style: italic;
+  animation: fadeInSlowUp 2s ease-out 0.5s forwards;
+  opacity: 0;
+  transform: translateY(150px);
+}
+.donations-hero .hero-subtitle {
+  font-size: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto 30px;
+  color: #e0e0e0;
+  animation: fadeInSlowUp 2s ease-out 1s forwards;
+  opacity: 0;
+  transform: translateY(150px);
+}
+@keyframes fadeInSlowUp {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  from {
+    opacity: 0;
+    transform: translateY(150px) scale(0.95);
+  }
+}
+.donations-hero .hero-image-wrapper {
+  width: 100%;
+  max-width: 200px;
+  margin: 30px auto 0;
+  animation: fadeInSlowUp 2s ease-out 1.5s forwards;
+  opacity: 0;
+  transform: translateY(150px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* @keyframes fadeInSlowUp ya está definido */
+.donations-hero .hero-image-banner {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  transition: transform 0.5s ease;
+  display: block;
+  margin: 0 auto;
+}
+.donations-hero .hero-image-banner:hover {
+  transform: scale(1.05) rotate(5deg);
+}
+/* Secciones de contenido */
+.content-section {
+  padding: 60px 0;
+  background: rgba(49, 48, 48, 0.7); /* Fondo del styles.css */
+  border-radius: 60px; /* Borde del styles.css */
+  margin-top: 50px; /* Margen del styles.css */
+  box-shadow: 0 0 20px rgb(98, 0, 255); /* Sombra del styles.css */
+  color: #fdfdfd;
+  text-align: center;
+  user-select: none;
+}
+.content-section h3 {
+  font-size: 3rem; /* Tamaño del styles.css */
+  margin-bottom: 40px; /* Consistente */
+  color: #001aff; /* Azul eléctrico del styles.css */
+  text-shadow: 0 0 10px #020202; /* Sombra del styles.css */
+  font-style: italic; /* Consistente */
+  animation: sectionTitleFadin 1s ease-out forwards; /* Consistente */
+  opacity: 0;
+  transform: translateY(50px);
+}
+@keyframes sectionTitleFadin {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.content-section p, .content-section ul {
+  font-size: 1.1rem; /* Consistente */
+  line-height: 1.8; /* Consistente */
+  max-width: 900px;
+  margin: 0 auto 20px;
+  text-align: justify;
+}
+.content-section ul {
+  list-style: disc;
+  padding-left: 40px;
+}
+.content-section li {
+  margin-bottom: 10px;
+}
+/* Versículos Bíblicos */
+.bible-verses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+.verse-card {
+  background: #444242; /* Fondo de las tarjetas del styles.css */
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  max-width: 350px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.verse-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.verse-card h4 {
+  color: #001aff; /* Azul eléctrico del styles.css */
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+.verse-card p {
+  font-size: 1rem;
+  color: #ccc;
+  text-align: center;
+}
+.verse-image {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* Animaciones específicas para verse-card */
+/* Estas animaciones se controlarán por JS con la clase 'visible' */
+.slide-left {
+  transform: translateX(-100px);
+}
+.slide-right {
+  transform: translateX(100px);
+}
+.slide-up {
+  transform: translateY(100px);
+}
+
+/* Cuentas para Ofrendas */
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 300px));
+  gap: 30px;
+  margin-top: 40px;
+  justify-content: center;
+}
+.account-card {
+  background: #444242; /* Fondo de las tarjetas del styles.css */
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+.account-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.account-card h4 {
+  color: #001aff; /* Azul eléctrico del styles.css */
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Estilos del botón proporcionado */
+.button_container {
+  width: 100%;
+  margin-top: auto;
+}
+
+.btn {
+  border: none;
+  display: block;
+  text-align: center;
+  cursor: pointer;
+  text-transform: uppercase;
+  outline: none;
+  overflow: hidden;
+  position: relative;
+  color: #fff;
+  font-weight: 700;
+  font-size: 25px; /* Unificado */
+  background-color: #222;
+  padding: 17px 60px;
+  margin: 0 auto;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.20);
+  font-family: 'Amatic SC', cursive;
+}
+
+.btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 150%;
+  width: 120%;
+  background: rgb(7, 64, 250);
+  -webkit-transition: all 1.1s ease-in-out;
+  transition: all 1.1s ease-in-out;
+  -webkit-transform: translateX(-85%) translateY(-25%) rotate(45deg); /* Unificado */
+  transform: translateX(-85%) translateY(-25%) rotate(45deg); /* Unificado */
+}
+.btn:hover:after {
+  -webkit-transform: translateX(-9%) translateY(-25%) rotate(45deg);
+  transform: translateX(-9%) translateY(-25%) rotate(45deg);
+}
+
+/* Overlay para mostrar la imagen grande */
+.image-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10001;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.image-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.overlay-image {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+.image-overlay.active .overlay-image {
+  transform: scale(1);
+}
+
+.close-button {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.close-button:hover {
+  color: #001aff; /* Azul eléctrico del styles.css */
+}
+
+/* Animaciones generales para elementos con clase 'subsection' */
+.subsection {
+  opacity: 0;
+  transition: opacity 1.5s ease-out, transform 1.5s ease-out; /* Consistente */
+}
+.subsection.visible {
+  opacity: 1;
+  transform: translateY(0) translateX(0);
+}
+.fade-in-up {
+    transform: translateY(80px); /* Consistente */
+}
+.fade-in-left {
+    transform: translateX(-80px); /* Consistente */
+}
+.fade-in-right {
+    transform: translateX(80px); /* Consistente */
+}
+.fade-in-down {
+    transform: translateY(-80px); /* Consistente */
+}
+
+/* Footer */
+footer {
+  background: rgba(0, 0, 0, 0.85); /* Consistente */
+  padding: 25px 0; /* Consistente */
+  text-align: center;
+  font-size: 0.95rem; /* Consistente */
+  color: #ccc; /* Consistente */
+  user-select: none;
+  box-shadow: inset 0 1px 5px rgba(255,255,255,0.1); /* Consistente */
+}

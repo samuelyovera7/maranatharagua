@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maranatha Aragua - Contacto</title>
+  <link rel="shortcut icon" href="img/logo pequeño.jpeg"/> 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="contacto.css" />
+</head>
+<body>
+  <header id="header">
+    <div class="header-main-content">
+      <div class="header-logo-container">
+          <img src="img/Logo Maranatha Aragua.png" alt="Logo Maranatha Aragua" class="header-logo" id="header-logo" />
+      </div>
+      <ul class="nav-desktop" role="menubar">
+        <li role="none"><a role="menuitem" href="index.html">Inicio</a></li>
+        <li role="none"><a role="menuitem" href="quienes_somos.html">Quiénes Somos</a></li>
+        <li role="none"><a role="menuitem" href="evangelismo.html">Evangelismo</a></li>
+        <li role="none"><a role="menuitem" href="proximos eventos.html">Eventos / Calendario</a></li>
+        <li role="none"><a role="menuitem" href="donaciones.html">Donaciones</a></li>
+        <li role="none"><a role="menuitem" href="contacto.html">Contacto</a></li>
+        <li role="none"><a role="menuitem" href="radio.html">Radio</a></li>
+      </ul>
+    </div>
+    <div class="menu_icon" aria-label="Abrir menú de navegación" role="button" tabindex="0">
+      <span class="one"></span>
+      <span class="two"></span>
+      <span class="three"></span>
+    </div>
+    <nav class="navbar-custom" role="navigation" aria-label="Menú principal">
+      <ul class="menu-list">
+        <li role="none"><a role="menuitem" href="index.html">Inicio</a></li>
+        <li role="none"><a role="menuitem" href="quienes_somos.html">Quiénes Somos</a></li>
+        <li role="none"><a role="menuitem" href="evangelismo.html">Evangelismo</a></li>
+        <li role="none"><a role="menuitem" href="proximos eventos.html">Próximos Eventos</a></li>
+        <li role="none"><a role="menuitem" href="donaciones.html">Donaciones</a></li>
+        <li role="none"><a role="menuitem" href="contacto.html">Contacto</a></li>
+        <li role="none"><a role="menuitem" href="radio.html">Radio</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="header-lines" tabindex="0" aria-label="Mostrar barra de navegación">
+    <span></span>
+    <span></span>
+  </div>
+
+  <section class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-image-wrapper">
+        <img src="img/Logo Maranatha Aragua.png" alt="Logo Maranatha Aragua" class="hero-image" id="hero-image" />
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section content-section subsection">
+    <div class="container">
+      <h2>¡Conéctate con Nosotros!</h2>
+      <p>Elige una opción para registrarte y ser parte de nuestra comunidad.</p>
+      <div class="options-container">
+        <button class="btn-option" id="btnNuevos">Nuevos Usuarios - Quiero Ser Contactado</button>
+        <button class="btn-option" id="btnMiembros">Miembros Activos - Asisto a la Iglesia</button>
+      </div>
+
+      <!-- Formulario para Nuevos Usuarios -->
+      <div id="formNuevos" class="form-container d-none">
+        <h3>Registro para Nuevos Usuarios</h3>
+        <form id="formNuevosForm" action="procesar.php" method="POST">
+          <input type="hidden" name="tipo_formulario" value="nuevos">
+          <div class="row mb-3">
+            <div class="col-md-8">
+              <label for="nombreApellido" class="form-label">Nombre y Apellido *</label>
+              <input type="text" class="form-control" id="nombreApellido" name="nombreApellido" required>
+            </div>
+            <div class="col-md-4">
+              <label for="edad" class="form-label">Edad *</label>
+              <input type="number" class="form-control" id="edad" name="edad" min="1" max="120" required>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="direccion" class="form-label">Dirección</label>
+              <input type="text" class="form-control" id="direccion" name="direccion">
+            </div>
+            <div class="col-md-6">
+              <label for="telefono" class="form-label">Teléfono *</label>
+              <div class="input-group">
+                <select class="form-select" id="prefijoPais" name="prefijoPais" required></select>
+                <input type="tel" class="form-control" id="telefono" name="telefono" required>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <fieldset>
+                <legend class="form-label">Petición de Oración *</legend>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="peticionOracion" value="Salud" required>
+                  <label class="form-check-label">Salud</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="peticionOracion" value="Familia" required>
+                  <label class="form-check-label">Familia</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="peticionOracion" value="Trabajo" required>
+                  <label class="form-check-label">Trabajo</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="peticionOracion" id="peticionOtro" value="Otro" required>
+                  <label class="form-check-label">Otro</label>
+                </div>
+                <textarea class="form-control mt-2 d-none" id="peticionTexto" name="peticionTexto" rows="3" placeholder="Escribe tu petición"></textarea>
+              </fieldset>
+            </div>
+            <div class="col-md-6">
+              <label for="comoEnteraste" class="form-label">¿Cómo te enteraste? *</label>
+              <select class="form-select" id="comoEnteraste" name="comoEnteraste" required>
+                <option value="" selected disabled>Selecciona</option>
+                <option value="Redes Sociales">Redes Sociales</option>
+                <option value="Amigo/Familiar">Amigo/Familiar</option>
+                <option value="Eventos/Evangelismo">Eventos/Evangelismo</option>
+                <option value="Otros">Otros</option>
+              </select>
+              <input type="text" class="form-control mt-2 d-none" id="comoEnterasteOtro" name="comoEnterasteOtro" placeholder="Especifica">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
+      </div>
+
+      <!-- Formulario para Miembros Activos -->
+      <div id="formMiembros" class="form-container d-none">
+        <h3>Registro para Miembros Activos</h3>
+        <form id="formMiembrosForm" action="procesar.php" method="POST">
+          <input type="hidden" name="tipo_formulario" value="miembros">
+          <div class="row mb-3">
+            <div class="col-md-8">
+              <label for="nombreApellidoM" class="form-label">Nombre y Apellido *</label>
+              <input type="text" class="form-control" id="nombreApellidoM" name="nombreApellido" required>
+            </div>
+            <div class="col-md-4">
+              <label for="edadM" class="form-label">Edad *</label>
+              <input type="number" class="form-control" id="edadM" name="edad" min="1" max="120" required>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="telefonoM" class="form-label">Teléfono (Venezuela) *</label>
+              <div class="input-group">
+                <span class="input-group-text">+58</span>
+                <input type="tel" class="form-control" id="telefonoM" name="telefono" required>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="areaServicio" class="form-label">Área de Servicio *</label>
+              <select class="form-select" id="areaServicio" name="areaServicio" required>
+                <option value="" selected disabled>Selecciona</option>
+                <option value="redes">Redes</option>
+                <option value="sonido">Sonido</option>
+                <option value="ujier">Ujier</option>
+                <option value="protocolo">Protocolo</option>
+                <option value="seguridad">Seguridad</option>
+                <option value="maranatha_genesis">Maranatha Genesis</option>
+                <option value="adoracion_musico">Adoración (Músico)</option>
+                <option value="solo_predicas">Solo Ve las Predicas</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="direccionM" class="form-label">Dirección</label>
+            <input type="text" class="form-control" id="direccionM" name="direccion">
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-container">
+      <p>&copy; 2025 Maranatha Aragua. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="contacto.js"></script>
+</body>
+</html>

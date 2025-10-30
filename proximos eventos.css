@@ -1,0 +1,566 @@
+/* ===========================
+RESET Y ESTILOS BASE
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #060073; /* Color de fondo del styles.css */
+  color: #fdfdfd;
+  line-height: 1.7; /* Line-height del styles.css */
+  font-size: 1.05rem; /* Font-size del styles.css */
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.container {
+  width: 95%; /* Ancho del container del styles.css */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===========================
+HEADER Y NAVEGACIÓN (UNIFICADOS - IDÉNTICOS A styles.css)
+=========================== */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px; /* altura normal */
+  background: rgba(30, 30, 30, 0.2); /* Fondo semitransparente del styles.css */
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  /* justify-content: space-between;  ELIMINAR ESTA LÍNEA DE AQUÍ, SE MOVIÓ A .header-main-content */
+  z-index: 10000;
+  padding: 0 20px;
+  margin: 0;
+  border: none;
+  transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease; /* Transiciones del styles.css */
+}
+
+/* Contenido principal del header */
+.header-main-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* Fondo un poco más opaco al hacer scroll */
+#header.scrolled {
+  background: rgba(30, 30, 30, 0.3); /* Más opaco al hacer scroll del styles.css */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5); /* Sombra del styles.css */
+}
+
+/* Regla para ocultar el header (se oculta rápido) */
+#header.hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease; /* Transiciones del styles.css */
+}
+#header {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Contenedor de las rayas que aparecen cuando el header está oculto */
+.header-lines {
+  position: fixed;
+  top: 30px; /* Centrado verticalmente del styles.css */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px; /* Ancho del styles.css */
+  height: 40px; /* Altura del styles.css */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px; /* Gap del styles.css */
+  background: transparent; /* Fondo transparente */
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 9999;
+}
+
+/* Las rayas */
+.header-lines span {
+  display: block;
+  width: 30px; /* Ancho del styles.css */
+  height: 3px; /* Altura del styles.css */
+  background-color: white;
+  border-radius: 2px;
+  transition: background 0.3s ease; /* Transición del styles.css */
+}
+
+/* Mostrar las rayas cuando el header está oculto */
+#header.hidden + .header-lines {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Animación para que el header baje al pasar el mouse por las rayas */
+.header-lines:hover ~ #header,
+.header-lines:focus-within ~ #header {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Logo de la cabecera */
+.header-logo-container {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  opacity: 1; /* Visible inmediatamente del styles.css */
+  transition: opacity 0.3s ease;
+  pointer-events: auto; /* Siempre interactivo del styles.css */
+}
+.header-logo-container img {
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(1.2); /* Brillo del styles.css */
+}
+#header.scrolled .header-logo-container {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Menú hamburguesa */
+.menu_icon {
+  width: 55px;
+  height: 55px;
+  z-index: 10002;
+  cursor: pointer;
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 0;
+  background: transparent;
+}
+
+/* Las tres barras */
+.menu_icon span {
+  position: absolute;
+  display: block;
+  height: 5px;
+  width: 40px; /* Ancho de las barras */
+  background-color: #fff;
+  border-radius: 2px;
+  transition: all 0.5s ease;
+}
+
+/* Posiciones de las barras */
+.menu_icon .one {
+  top: 10px;
+  left: 10px;
+}
+
+.menu_icon .two {
+  top: 25px;
+  left: 10px;
+}
+
+.menu_icon .three {
+  top: 40px;
+  left: 10px;
+}
+
+/* Animación cuando está clickeado */
+.menu_icon.clicked .one {
+  transform: translateY(15px) rotate(45deg);
+}
+
+.menu_icon.clicked .two {
+  opacity: 0; /* La barra del medio desaparece */
+}
+
+.menu_icon.clicked .three {
+  transform: translateY(-15px) rotate(-45deg);
+}
+
+/* Menú lateral (navbar) */
+.navbar-custom {
+  position: fixed;
+  top: 0;
+  right: -250px; /* Oculto por defecto */
+  width: 250px;
+  height: 100vh;
+  background: rgba(20, 20, 20, 0.95); /* Fondo del styles.css */
+  transition: right 0.5s ease-in-out;
+  padding-top: 100px;
+  box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+  z-index: 999; /* Debe estar por debajo del menu_icon pero por encima del contenido */
+  display: block; /* Asegura que se muestre en móviles */
+  overflow-y: auto; /* Para scroll si hay muchos elementos */
+}
+.navbar-custom.open {
+  right: 0; /* Se desliza para mostrarse */
+}
+.menu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0; /* Asegura que no haya margen extra */
+}
+.menu-list li {
+  position: relative;
+  padding: 15px 25px;
+  text-align: left;
+}
+.menu-list a {
+  color: #fdfdfd;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+.menu-list a:hover {
+  color: #001aff; /* Azul eléctrico del styles.css */
+}
+
+/* Barra de navegación de escritorio */
+.nav-desktop {
+  display: none; /* Oculta la versión de escritorio por defecto */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  opacity: 1; /* Visible inmediatamente del styles.css */
+  transition: opacity 0.3s ease;
+  pointer-events: auto; /* Siempre interactivo del styles.css */
+}
+
+#header.scrolled .nav-desktop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-desktop li {
+  display: inline-block;
+  margin-left: 25px;
+}
+.nav-desktop a {
+  color: #fdfdfd;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s ease;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5); /* Sombra del styles.css */
+}
+.nav-desktop a:hover {
+  color: #001aff; /* Azul eléctrico del styles.css */
+}
+
+.nav-desktop a::after {
+  content: "";
+  position: absolute;
+  display: block;
+  border-top: 2px solid #001aff; /* Azul eléctrico del styles.css */
+  width: 0%;
+  height: 0;
+  bottom: -5px;
+  left: 0;
+  transition: all 0.3s ease;
+}
+.nav-desktop a:hover::after {
+  width: 100%;
+}
+
+/* Media Query para pantallas de escritorio (>= 992px) */
+@media (min-width: 992px) {
+  .menu_icon, .navbar-custom {
+    display: none; /* Oculta el menú hamburguesa y lateral en escritorio */
+  }
+  .nav-desktop {
+    display: flex; /* Muestra el menú de escritorio */
+    align-items: center;
+  }
+}
+
+/* ===========================
+BANNER PRINCIPAL DE EVENTOS
+=========================== */
+.events-hero {
+  padding: 120px 0 80px; /* Ajustado para dejar espacio al header */
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)); /* Fondo de ejemplo */
+  opacity: 0;
+  transform: translateY(50px);
+  animation: heroFadeIn 1.5s ease-out forwards;
+}
+
+@keyframes heroFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.events-hero .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.events-hero .hero-title {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px rgba(0, 123, 255, 0.7); /* CAMBIADO a sombra azul */
+  color: #ffffff; /* Azul eléctrico del styles.css */
+  font-style: italic; /* AÑADIDO */
+}
+
+.events-hero .hero-subtitle {
+  font-size: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto 30px;
+  color: #e0e0e0;
+}
+
+.events-hero .hero-image-banner {
+  max-width: 600px; /* antes 100% */
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  transition: transform 0.5s ease;
+}
+
+.events-hero .hero-image-banner:hover {
+  transform: scale(1.02);
+}
+
+/* ===========================
+SECCIÓN CALENDARIO / EVENTOS
+=========================== */
+.calendar-section {
+  padding: 60px 0;
+  background: #060073; /* Fondo del styles.css */
+  border-radius: 60px; /* Borde del styles.css */
+  margin-top: 50px; /* Margen del styles.css */
+  box-shadow: 0 0 20px rgb(98, 0, 255); /* Sombra del styles.css */
+  color: #fdfdfd;
+  text-align: center;
+  user-select: none;
+}
+
+.calendar-section h3 {
+  font-size: 3rem; /* Tamaño del styles.css */
+  margin-bottom: 40px;
+  color: #f5f5f5; /* Azul eléctrico del styles.css */
+  text-shadow: 0 0 10px #020202; /* Sombra del styles.css */
+  font-style: italic; /* AÑADIDO */
+}
+
+/* Grid tipo Sudoku 4 columnas x 3 filas, centrado */
+/* MODIFICADO: Usando Bootstrap grid para responsividad */
+.calendar-grid .row {
+  /* Eliminar márgenes negativos si el container ya los maneja bien */
+  margin-left: 0;
+  margin-right: 0;
+  justify-content: center; /* Centrar las columnas */
+}
+
+/* Tarjeta flip */
+.calendar-card {
+  width: 100%; /* Ocupa todo el ancho de su columna Bootstrap */
+  height: 160px; /* Altura fija para todas las tarjetas */
+  perspective: 1000px; /* Para el efecto 3D */
+  cursor: pointer;
+  opacity: 0; /* Oculto por defecto para la animación de entrada */
+  transform-style: preserve-3d; /* Mantiene la perspectiva 3D de los hijos */
+  transition: opacity 1.2s ease, transform 1.2s ease; /* Transición para la animación de entrada */
+  border-radius: 15px;
+  margin: 0 auto; /* Centrar la tarjeta dentro de su columna */
+  max-width: 220px; /* Limitar el ancho máximo de la tarjeta */
+}
+
+/* Cuando la tarjeta es visible (activada por JS) */
+.calendar-card.visible {
+  opacity: 1;
+  transform: translate(0, 0) rotate(0deg); /* Posición final de la animación */
+}
+
+/* Animaciones de entrada */
+.calendar-card.anim-up {
+  transform: translateY(40px); /* Empieza 40px abajo */
+}
+.calendar-card.anim-up.visible {
+  transform: translateY(0); /* Termina en su posición */
+}
+
+.calendar-card.anim-down {
+  transform: translateY(-40px); /* Empieza 40px arriba */
+}
+.calendar-card.anim-down.visible {
+  transform: translateY(0);
+}
+
+.calendar-card.anim-left {
+  transform: translateX(40px); /* Empieza 40px a la derecha */
+}
+.calendar-card.anim-left.visible {
+  transform: translateX(0);
+}
+
+.calendar-card.anim-right {
+  transform: translateX(-40px); /* Empieza 40px a la izquierda */
+}
+.calendar-card.anim-right.visible {
+  transform: translateX(0);
+}
+
+/* Animaciones 3D volteadas (combinadas con las de deslizamiento) */
+.calendar-card.anim-flip-x {
+  transform: rotateX(15deg); /* Empieza ligeramente rotado en X */
+}
+.calendar-card.anim-flip-x.visible {
+  transform: rotateX(0deg); /* Termina sin rotación en X */
+}
+
+.calendar-card.anim-flip-y {
+  transform: rotateY(15deg); /* Empieza ligeramente rotado en Y */
+}
+.calendar-card.anim-flip-y.visible {
+  transform: rotateY(0deg); /* Termina sin rotación en Y */
+}
+
+/* Contenedor interno para el efecto flip */
+.calendar-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); /* Transición suave para el giro */
+  transform-style: preserve-3d; /* Mantiene la perspectiva 3D de los hijos */
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(96, 105, 219, 0.5);
+  background: #000000; /* Fondo de la tarjeta cuando no está girada */
+}
+
+/* Flip on hover y focus */
+.calendar-card:hover .calendar-inner,
+.calendar-card:focus-within .calendar-inner {
+  transform: rotateY(180deg); /* Gira 180 grados en el eje Y */
+}
+
+/* Caras de la tarjeta */
+.calendar-front,
+.calendar-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden; /* Oculta la cara trasera cuando no está girada */
+  backface-visibility: hidden;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Para que la imagen no se salga de los bordes redondeados */
+}
+
+/* Frente de la tarjeta (muestra el mes) */
+.calendar-front {
+  background: #008cff; /* Azul eléctrico del styles.css */
+  color: #fffefe;
+  font-weight: 700;
+  font-size: 1.4rem;
+  user-select: none;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Reverso de la tarjeta (muestra la imagen del evento) */
+.calendar-back {
+  transform: rotateY(180deg); /* Inicialmente girado para que se vea al hacer flip */
+}
+
+.calendar-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.calendar-card:hover .calendar-back img,
+.calendar-card:focus-within .calendar-back img {
+  filter: brightness(0.6);
+}
+
+/* Responsividad para las tarjetas del calendario */
+/* Ajustes para que las tarjetas se vean bien en diferentes tamaños */
+@media (max-width: 1200px) {
+  .calendar-card {
+    max-width: 200px; /* Ligeramente más pequeñas en pantallas medianas */
+    height: 150px;
+  }
+  .calendar-front {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .calendar-card {
+    max-width: 180px; /* Más pequeñas en tablets */
+    height: 140px;
+  }
+  .calendar-front {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-card {
+    max-width: 160px; /* Aún más pequeñas en móviles grandes */
+    height: 130px;
+  }
+  .calendar-front {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .calendar-card {
+    max-width: 140px; /* Tamaño ideal para móviles pequeños (2 columnas) */
+    height: 120px;
+  }
+  .calendar-front {
+    font-size: 1rem;
+  }
+  /* Ajuste para el espaciado entre tarjetas en móviles muy pequeños */
+  .calendar-grid .row > .col-6 {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+/* ===========================
+FOOTER (Común)
+=========================== */
+footer {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 25px 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #ccc;
+    user-select: none;
+    box-shadow: inset 0 1px 5px rgba(255,255,255,0.1);
+}

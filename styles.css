@@ -1,0 +1,669 @@
+/* Reset y base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #060073;
+    color: #fdfdfd;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Contenedores */
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header y navegación - ARREGLADO: VISIBLE DESDE EL INICIO, TRANSPARENTE PERO CON CONTRASTE */
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: rgba(30, 30, 30, 0.1); /* CAMBIO: Más opaco (0.2) para visibilidad del header, pero aún transparente para ver secciones */
+    backdrop-filter: saturate(180%) blur(10px);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between;  ELIMINAR ESTA LÍNEA DE AQUÍ, SE MOVIÓ A .header-main-content */
+    z-index: 10000;
+    padding: 0 20px;
+    margin: 0;
+    border: none;
+    transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease; /* Transición suave para fondo también */
+    transform: translateY(0); /* Estado inicial: SIEMPRE VISIBLE */
+    opacity: 1; /* Opacidad completa DESDE EL INICIO */
+}
+
+/* Contenido principal del header */
+.header-main-content {
+    display: flex;
+    justify-content: space-between; /* AÑADIR/MODIFICAR: Distribuye el logo y la navegación */
+    align-items: center;
+    width: 100%;
+}
+
+/* Efecto al hacer scroll: Fondo un poco más opaco para mejor contraste, pero aún transparente */
+#header.scrolled {
+    background: rgba(30, 30, 30, 0.1); /* Ligeramente más opaco al scroll, pero transparente */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Estado oculto: Desliza hacia arriba (aplicado por JS al scroll down) */
+#header.hidden {
+    transform: translateY(-100%); /* Deslizamiento suave */
+    opacity: 0; /* Fade-out suave */
+}
+
+/* Rayitas (header-lines) - MANTENIDAS, pero ocultas inicialmente */
+.header-lines {
+    position: fixed;
+    top: 0px; /* Centrado verticalmente */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 4px;
+    align-items: center;
+    gap: 6px;
+    opacity: 0; /* Ocultas DESDE EL INICIO (solo aparecen al ocultar header) */
+    pointer-events: none; /* No interactivas inicialmente */
+    transition: opacity 0.3s ease, pointer-events 1.3s ease;
+    cursor: pointer;
+    z-index: 9999;
+}
+
+.header-lines span {
+    width: 80px;
+    height: 5px;
+    background: #fff;
+    border-radius: 3px;
+    transition: background 0.3s ease;
+}
+
+.header-lines:hover span { background: #060073; }
+
+/* Mostrar rayitas cuando header está oculto */
+#header.hidden ~ .header-lines {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Hover en rayitas: Mostrar header */
+.header-lines:hover ~ #header,
+.header-lines:focus ~ #header {
+    transform: translateY(0);
+    opacity: 1;
+    background: rgba(30, 30, 30, 0.2); /* Restaurar transparencia al mostrar */
+}
+
+/* Logo de la cabecera - SIEMPRE VISIBLE CON CONTRASTE */
+.header-logo-container {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    opacity: 1; /* Visible inmediatamente */
+    transition: opacity 0.3s ease;
+    pointer-events: auto; /* Siempre interactivo */
+}
+.header-logo-container img {
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(1.2); /* Aumenta brillo del logo para mejor visibilidad sobre fondos oscuros */
+}
+
+/* Menú hamburguesa - Siempre visible con contraste */
+.menu_icon {
+    width: 55px;
+    height: 55px;
+    z-index: 10002;
+    cursor: pointer;
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 0;
+    background: transparent;
+}
+
+.menu_icon span {
+    position: absolute;
+    display: block;
+    height: 5px;
+    width: 40px;
+    background-color: #fff; /* Blanco sólido para visibilidad */
+    border-radius: 2px;
+    transition: all 0.5s ease;
+}
+
+.menu_icon .one { top: 10px; left: 10px; }
+.menu_icon .two { top: 25px; left: 10px; }
+.menu_icon .three { top: 40px; left: 10px; }
+
+.menu_icon.clicked .one { transform: translateY(15px) rotate(45deg); }
+.menu_icon.clicked .two { opacity: 0; }
+.menu_icon.clicked .three { transform: translateY(-15px) rotate(-45deg); }
+
+/* Menú lateral (navbar) */
+.navbar-custom {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100vh;
+    background: rgba(20, 20, 20, 0.95);
+    transition: right 0.5s ease-in-out;
+    padding-top: 100px;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+    z-index: 999;
+    display: block;
+    overflow-y: auto;
+}
+
+.navbar-custom.open { right: 0; }
+
+.menu-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-list li { padding: 15px 25px; text-align: left; }
+
+.menu-list a {
+    color: #ffffff; /* Blanco sólido para contraste */
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.menu-list a:hover { color: #001aff; }
+
+/* Barra de navegación de escritorio - SIEMPRE VISIBLE CON CONTRASTE */
+.nav-desktop {
+    display: none; /* Por defecto oculto en móvil */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    opacity: 1; /* Visible inmediatamente */
+    transition: opacity 0.3s ease;
+    pointer-events: auto; /* Siempre interactivo */
+}
+
+.nav-desktop li { display: inline-block; margin-left: 25px; }
+
+.nav-desktop a {
+    color: #fdfdfd; /* Blanco sólido para visibilidad sobre transparente */
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5); /* Sombra ligera para mejor legibilidad */
+}
+
+.nav-desktop a:hover { color: #000000; }
+
+.nav-desktop a::after {
+    content: "";
+    position: absolute;
+    display: block;
+    border-top: 2px solid #000000;
+    width: 0%;
+    height: 0;
+    bottom: -5px;
+    left: 0;
+    transition: all 0.3s ease;
+}
+
+.nav-desktop a:hover::after { width: 100%; }
+
+/* Media Query para escritorio */
+@media (min-width: 992px) {
+    .menu_icon, .navbar-custom { display: none; }
+    .nav-desktop {
+        display: flex; /* AÑADIR/MODIFICAR: Muestra la navegación de escritorio */
+        align-items: center;
+    }
+}
+
+/* Hero Section */
+.hero-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+    width: 100%;
+}
+.hero-image-wrapper { text-align: center; }
+.hero-image {
+    width: 100%;
+    max-width: 900px;
+    object-fit: contain;
+    user-select: none;
+    cursor: pointer;
+    transition: transform 0.1s ease-out;
+    animation: fadeInSlowUp 2s ease-out forwards;
+    opacity: 0;
+    transform: translateY(150px);
+}
+
+@keyframes fadeInSlowUp {
+    to {
+        opacity: 1;
+        transform: translateY(-20px) scale(1);
+    }
+    from {
+        opacity: 0;
+        transform: translateY(150px) scale(0.95);
+    }
+}
+
+/* Animaciones de sección */
+.fade-in-down {
+  opacity: 0;
+  transform: translateY(-100px);
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+.fade-in-down.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-left {
+  opacity: 0;
+  transform: translateX(100px);
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+.fade-in-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.fade-in-right {
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+.fade-in-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Main Content y Footer */
+.main-content { padding-bottom: 80px; }
+
+.content-section {
+    margin-bottom: 60px;
+    padding: 40px 0;
+}
+
+.content-section h3 {
+    font-size: 3rem;
+    margin-bottom: 35px;
+    color: #14aaaf;
+    text-shadow: 0 0 10px #15c0b2;
+    user-select: none;
+    text-align: center;
+    font-style: italic;
+}
+footer {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 25px 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #ffffff;
+    user-select: none;
+    box-shadow: inset 0 1px 5px rgb(255, 255, 255);
+}
+
+/* Sección "Más que una iglesia, somos una familia" */
+.text-animated-section {
+    text-align: center;
+    padding: 50px 0;
+    overflow: hidden;
+}
+
+#frase-iglesia, #frase-familia {
+    display: inline-block;
+    opacity: 0;
+    transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+}
+
+#frase-iglesia.fade-in-right-custom { transform: translateX(80px); }
+#frase-familia.fade-in-left-custom { transform: translateX(-80px); }
+
+#frase-iglesia.visible.fade-in-right-custom {
+    opacity: 1;
+    transform: translateX(0);
+}
+#frase-familia.visible.fade-in-left-custom {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.animated-text {
+    font-size: 3.5rem;
+    color: #ffffff;
+    font-weight: 700;
+    animation-delay: 0.5s;
+    text-shadow: 0 0 20px #0077ff;
+    font-style: italic;
+}
+    
+/* Sección "¿Quién es Jesús?" */
+#quien-es-jesus {
+    background: rgb(68, 68, 68);
+    border-radius: 60px;
+    padding: 40px;
+    margin-top: 50px;
+    box-shadow: 0 0 20px rgb(34, 33, 33);
+}
+
+.jesus-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.jesus-text-blocks { flex: 1; }
+
+.jesus-text-blocks p {
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.jesus-image-wrapper {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.jesus-animated-image {
+    max-width: 350px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #ffffff;
+    transition: transform 0.4s ease;
+}
+
+.jesus-animated-image:hover { transform: scale(1.05); }
+
+@media (min-width: 768px) {
+    .jesus-content {
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+    }
+    .jesus-text-blocks { padding-right: 30px; }
+    .jesus-image-wrapper { flex: 0 0 auto; }
+}
+
+/* Sección Ministerio Mundial Maranatha */
+#ministerio-mundial {
+    background: rgb(68, 68, 68);
+    border-radius: 60px;
+    padding: 50px;
+    margin-top: 50px;
+    box-shadow: 0 0 20px rgb(98, 0, 255);
+    text-align: center;
+}
+
+#ministerio-mundial .intro-text {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    color: #ffffff;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.stat-block {
+    background: rgba(30, 30, 30, 0.9);
+    padding: 30px 35px;
+    border-radius: 50px;
+    box-shadow: inset 0 0 12px rgba(0,0,0,0.8);
+    min-width: 220px;
+    flex: 1;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 150px;
+}
+
+.stat-block:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 7px 25px #7700ff66, inset 0 0 18px rgba(25, 0, 255, 0.6);
+}
+
+.stat-number {
+    font-size: 4.5em;
+    font-weight: bold;
+    color: #1000f0; 
+    margin-left: 2px;
+    font-size: 4.5rem;
+    margin-bottom: 12px;
+    text-shadow: 0 0 12px rgb(236, 236, 236);
+    letter-spacing: 1px;
+    letter-spacing: 1px;
+    padding-top: 10px;
+    display: block;
+}
+
+.stat-label {
+    font-size: 1.5rem;
+    color: #ffffff;
+    word-wrap: break-word;
+    text-align: center;
+    margin-top: 5px;
+}    
+
+.countries-carousel-wrapper {
+    overflow: hidden;
+    width: 100%;
+    margin-top: 100px;
+    padding: 20px 0;
+    background: rgba(30, 30, 30, 0.9);
+    border-radius: 5px;
+    box-shadow: inset 0 0 10px rgb(0, 0, 0);
+    position: relative;
+}
+
+.country-flag {
+    height: 80px;
+    margin: 0 15px;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease, transform 0.5s ease;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.country-flag:hover, .country-flag:focus {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+}
+
+.carousel-title {
+    text-align: center;
+    color: #3700ff;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    padding-top: 50px;
+    font-family: 'Dancing Script', cursive;
+}
+.countries-carousel {
+    display: flex;
+    animation: scrollCountries 20s linear infinite;
+    white-space: nowrap;
+    /* AÑADIR/MODIFICAR: Asegura que el carrusel tenga el ancho suficiente para el contenido duplicado */
+    width: max-content;
+}
+
+@media (max-width: 767px) {
+    .countries-carousel { animation: scrollCountries 20s linear infinite; }
+    .stat-block {
+        min-width: 250px;
+        max-width: 90%;
+        flex: 0 0 auto;
+    }
+}
+
+/* AÑADIR/MODIFICAR: Completar la definición de la animación */
+@keyframes scrollCountries {
+    0% { transform: translateX(0%); }
+    /* El -50% asume que el contenido dentro de .countries-carousel es el doble de ancho que el .countries-carousel-wrapper.
+       Si tienes un número diferente de imágenes o un ancho diferente, podrías necesitar ajustar este porcentaje. */
+    100% { transform: translateX(-50%); }
+}
+
+/* INICIO DE CAMBIO: Estilos para la sección del juego de la Biblia */
+#juego-biblia {
+    background: rgb(68, 68, 68); /* Fondo semitransparente */
+    border-radius: 60px; /* Bordes redondeados */
+    padding: 50px; /* Espaciado interno */
+    margin-top: 50px; /* Margen superior */
+    box-shadow: 0 0 20px rgb(98, 0, 255); /* Sombra brillante */
+    text-align: center; /* Centrar el texto */
+}
+
+/* Estilos adicionales para los botones del quiz */
+.btn-difficulty,
+#submit-answer,
+#next-question,
+#restart-quiz,
+#exit-quiz,
+#choose-level {
+    background-color: #001aff; /* Color de fondo azul */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-difficulty:hover,
+#submit-answer:hover,
+#next-question:hover,
+#restart-quiz:hover,
+#exit-quiz:hover,
+#choose-level:hover {
+    background-color: #0000ff; /* Azul más oscuro al pasar el ratón */
+    transform: translateY(-2px);
+}
+
+.option-btn {
+    background-color: #333; /* Fondo oscuro para las opciones */
+    color: white;
+    border: 1px solid #001aff; /* Borde azul */
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin: 5px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    flex: 1; /* Para que ocupen el espacio disponible */
+    min-width: 120px; /* Ancho mínimo para opciones */
+}
+
+.option-btn:hover {
+    background-color: #001aff;
+    border-color: #0000ff;
+}
+
+.option-btn.correct {
+    background-color: #28a745; /* Verde para respuesta correcta */
+    border-color: #28a745;
+}
+
+.option-btn.wrong {
+    background-color: #dc3545; /* Rojo para respuesta incorrecta */
+    border-color: #dc3545;
+}
+
+.quiz-container {
+    background: rgba(30, 30, 30, 0.9); /* Fondo para el contenedor del quiz */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+    margin-top: 30px;
+}
+
+.quiz-stats p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+#quiz-feedback {
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-top: 20px;
+}
+
+.text-success { color: #28a745; } /* Verde */
+.text-danger { color: #dc3545; } /* Rojo */
+
+.options-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#answer-input {
+    background-color: #333;
+    color: white;
+    border: 1px solid #001aff;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#answer-input.correct-input {
+    border-color: #28a745;
+    box-shadow: 0 0 5px #28a745;
+}
+
+#answer-input.wrong-input {
+    border-color: #dc3545;
+    box-shadow: 0 0 5px #dc3545;
+}
+/* FIN DE CAMBIO: Estilos para la sección del juego de la Biblia */
